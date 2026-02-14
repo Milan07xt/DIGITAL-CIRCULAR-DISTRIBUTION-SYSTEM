@@ -1,0 +1,268 @@
+# Digital Circular Distribution System
+
+A comprehensive full-stack web application for managing and distributing digital circulars with role-based access control.
+
+## 🚀 Features
+
+### Admin Features
+- ✨ Create, edit, update, and delete circulars
+- 📊 Dashboard with statistics and analytics
+- 🎯 Set priority levels (Low, Medium, High, Urgent)
+- 📂 Categorize circulars (General, Announcement, Notice, Event, Policy)
+- 📝 Manage draft, published, and archived circulars
+- ⏰ Set expiry dates for circulars
+- 📈 Track views and engagement
+
+### User Features
+- 👀 View all published circulars
+- 🔍 Search and filter by category and priority
+- 📖 Read full circular content
+- 💡 Real-time view count tracking
+- 🎨 Clean, responsive interface
+
+### Authentication
+- 🔐 Secure login and registration
+- 👥 Role-based access (Admin/User)
+- 🔒 Protected routes and functionality
+
+## 🛠️ Tech Stack
+
+**Frontend:**
+- React 18.2.0
+- Axios for API calls
+- Context API for state management
+- CSS3 with modern design
+
+**Backend:**
+- Node.js & Express
+- MongoDB with Mongoose
+- RESTful API architecture
+- CORS enabled
+
+## 📋 Prerequisites
+
+- [Node.js](https://nodejs.org/) (v14+)
+- [MongoDB](https://www.mongodb.com/try/download/community) (v4.4+)
+- npm (comes with Node.js)
+
+## 🔧 Installation
+
+### 1. Navigate to project directory
+
+```bash
+cd "c:\Users\ABC\Downloads\New folder (2)"
+```
+
+### 2. Install dependencies
+
+```bash
+npm run install-all
+```
+
+### 3. Start MongoDB
+
+**Windows:**
+```bash
+net start MongoDB
+```
+
+Or use MongoDB Atlas (cloud):
+1. Create free cluster at https://www.mongodb.com/cloud/atlas
+2. Update `backend/.env` with connection string
+
+### 4. Create demo users (Optional)
+
+Start MongoDB and backend, then register these accounts:
+- **Admin**: email: `admin@demo.com`, password: `admin123`, role: `admin`
+- **User**: email: `user@demo.com`, password: `user123`, role: `user`
+
+## 🚀 Running the Application
+
+### Start both servers:
+
+```bash
+npm run dev
+```
+
+- **Backend**: http://localhost:5000
+- **Frontend**: http://localhost:3001 (or 3000 if available)
+
+### Or run separately:
+
+**Terminal 1 - Backend:**
+```bash
+cd backend
+node server.js
+```
+
+**Terminal 2 - Frontend:**
+```bash
+cd frontend
+npm start
+```
+
+## 📡 API Endpoints
+
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - User login
+- `GET /api/auth/users` - Get all users (admin)
+
+### Circulars
+- `GET /api/circulars` - Get all circulars
+- `GET /api/circulars/:id` - Get single circular
+- `POST /api/circulars` - Create circular (admin)
+- `PUT /api/circulars/:id` - Update circular (admin)
+- `DELETE /api/circulars/:id` - Delete circular (admin)
+- `GET /api/circulars/stats/overview` - Get statistics (admin)
+
+## 📁 Project Structure
+
+```
+├── backend/
+│   ├── models/
+│   │   ├── User.js              # User schema
+│   │   ├── Circular.js          # Circular schema
+│   │   └── Item.js              # Legacy item schema
+│   ├── routes/
+│   │   ├── auth.js              # Authentication routes
+│   │   ├── circulars.js         # Circular CRUD routes
+│   │   └── items.js             # Legacy routes
+│   ├── .env                     # Environment variables
+│   ├── server.js                # Express server
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   │   └── index.html
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Login.js         # Login/Register page
+│   │   │   ├── Login.css
+│   │   │   ├── AdminDashboard.js # Admin panel
+│   │   │   ├── AdminDashboard.css
+│   │   │   ├── UserDashboard.js  # User view
+│   │   │   └── UserDashboard.css
+│   │   ├── contexts/
+│   │   │   └── AuthContext.js   # Auth state management
+│   │   ├── App.js               # Main app component
+│   │   ├── App.css
+│   │   ├── index.js
+│   │   └── index.css
+│   └── package.json
+│
+├── package.json                 # Root package
+└── README.md
+```
+
+## 🎯 Usage Guide
+
+### For Admins:
+
+1. **Login** with admin credentials
+2. **Overview Tab**: View statistics (total circulars, views, etc.)
+3. **Create Circular**: 
+   - Enter title, description, and content
+   - Select category and priority
+   - Choose status (draft/published/archived)
+   - Set optional expiry date
+4. **Manage Circulars**: Edit or delete existing circulars
+
+### For Users:
+
+1. **Login** with user credentials
+2. **Browse circulars**: View all published circulars
+3. **Filter**: Use sidebar to filter by category, priority, or search
+4. **Read**: Click on any circular to read full content
+5. **Track**: View count automatically increments
+
+## 🔐 Default Test Accounts
+
+Create these during first use:
+
+**Admin Account:**
+- Email: admin@demo.com
+- Password: admin123
+- Role: admin
+
+**User Account:**
+- Email: user@demo.com
+- Password: user123
+- Role: user
+
+## 🐛 Troubleshooting
+
+### MongoDB Connection Error
+- Ensure MongoDB is running
+- Check connection string in `backend/.env`
+- Try MongoDB Atlas cloud database
+
+### Port Already in Use
+- Backend (5000): Change `PORT` in `backend/.env`
+- Frontend (3000/3001): React will prompt for alternative port
+
+### Authentication Issues
+- Clear browser localStorage
+- Re-register user accounts
+- Check backend logs
+
+## 🌟 Features in Detail
+
+### Circular Categories
+- **General**: Standard communications
+- **Announcement**: Important announcements
+- **Notice**: Official notices
+- **Event**: Event information
+- **Policy**: Policy updates
+
+### Priority Levels
+- **Low**: Regular information
+- **Medium**: Standard priority
+- **High**: Important circulars
+- **Urgent**: Critical announcements (with visual pulse effect)
+
+### Status Types
+- **Draft**: Not visible to users
+- **Published**: Live and visible
+- **Archived**: Hidden but retained
+
+## 🚀 Future Enhancements
+
+- File attachment support
+- Email notifications
+- Advanced search with full-text indexing
+- User preferences and subscriptions
+- Multi-language support
+- Mobile app
+- Analytics dashboard
+- Bulk operations
+- Export to PDF
+- Comments and feedback system
+
+## 📝 Development Notes
+
+**Security Note**: This is a demo application. For production:
+- Implement password hashing (bcrypt)
+- Add JWT authentication
+- Implement rate limiting
+- Add input validation
+- Enable HTTPS
+- Add CSRF protection
+- Implement proper session management
+
+## 📄 License
+
+ISC License - Open source
+
+## 👨‍💻 Built With
+
+❤️ **React**, **Node.js**, **Express**, **MongoDB**
+
+---
+
+**Quick Start Command:**
+```bash
+npm run install-all && npm run dev
+```
+
+Visit: http://localhost:3001
